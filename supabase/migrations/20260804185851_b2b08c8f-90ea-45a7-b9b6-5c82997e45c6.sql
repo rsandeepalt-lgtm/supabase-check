@@ -1,0 +1,1 @@
+CREATE POLICY "Anyone can view book images" ON storage.objects FOR SELECT TO anon USING (bucket_id = 'book-images');
