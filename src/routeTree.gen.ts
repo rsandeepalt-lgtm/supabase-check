@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as SellRouteImport } from './routes/sell'
+import { Route as BookBookIdIndexRouteImport } from './routes/book.$bookId.index'
 import { Route as BookBookIdEditRouteImport } from './routes/book.$bookId.edit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const SellRoute = SellRouteImport.update({
   path: '/sell',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookBookIdIndexRoute = BookBookIdIndexRouteImport.update({
+  id: '/book/$bookId/',
+  path: '/book/$bookId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BookBookIdEditRoute = BookBookIdEditRouteImport.update({
   id: '/book/$bookId/edit',
   path: '/book/$bookId/edit',
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/sell': typeof SellRoute
   '/book/$bookId/edit': typeof BookBookIdEditRoute
+  '/book/$bookId/': typeof BookBookIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/sell': typeof SellRoute
   '/book/$bookId/edit': typeof BookBookIdEditRoute
+  '/book/$bookId': typeof BookBookIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,20 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/sell': typeof SellRoute
   '/book/$bookId/edit': typeof BookBookIdEditRoute
+  '/book/$bookId/': typeof BookBookIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/sell' | '/book/$bookId/edit'
+  fullPaths: '/' | '/auth' | '/sell' | '/book/$bookId/edit' | '/book/$bookId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/sell' | '/book/$bookId/edit'
-  id: '__root__' | '/' | '/auth' | '/sell' | '/book/$bookId/edit'
+  to: '/' | '/auth' | '/sell' | '/book/$bookId/edit' | '/book/$bookId'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/sell'
+    | '/book/$bookId/edit'
+    | '/book/$bookId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +82,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   SellRoute: typeof SellRoute
   BookBookIdEditRoute: typeof BookBookIdEditRoute
+  BookBookIdIndexRoute: typeof BookBookIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,6 +108,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SellRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/book/$bookId/': {
+      id: '/book/$bookId/'
+      path: '/book/$bookId'
+      fullPath: '/book/$bookId/'
+      preLoaderRoute: typeof BookBookIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/book/$bookId/edit': {
       id: '/book/$bookId/edit'
       path: '/book/$bookId/edit'
@@ -107,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   SellRoute: SellRoute,
   BookBookIdEditRoute: BookBookIdEditRoute,
+  BookBookIdIndexRoute: BookBookIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
