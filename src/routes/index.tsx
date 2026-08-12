@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CONDITIONS, LISTING_TYPES, SEMESTERS, SUBJECTS } from "@/lib/constants";
+import { CONDITIONS, LISTING_TYPES, SEMESTERS } from "@/lib/constants";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -58,6 +58,11 @@ function HomePage() {
       return (data ?? []) as BookRow[];
     },
   });
+
+  const subjectOptions = useMemo(
+    () => Array.from(new Set((books ?? []).map((b) => b.course_subject))).sort(),
+    [books],
+  );
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -138,7 +143,7 @@ function HomePage() {
           >
             <h2 className="text-sm font-semibold">Filters</h2>
             <FilterSelect label="Semester" value={semester} onChange={setSemester} options={[...SEMESTERS]} />
-            <FilterSelect label="Course / Subject" value={subject} onChange={setSubject} options={[...SUBJECTS]} />
+            <FilterSelect label="Course / Subject" value={subject} onChange={setSubject} options={subjectOptions} />
             <FilterSelect label="Listing type" value={listingType} onChange={setListingType} options={[...LISTING_TYPES]} />
             <FilterSelect label="Condition" value={condition} onChange={setCondition} options={[...CONDITIONS]} />
             <Button variant="ghost" size="sm" className="w-full" onClick={resetFilters}>
