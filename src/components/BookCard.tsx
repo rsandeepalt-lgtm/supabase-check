@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BookImage } from "@/components/BookImage";
+import { BookCover } from "@/components/BookCover";
 import { Badge } from "@/components/ui/badge";
 import { CONDITION_STYLES, formatPrice } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -25,9 +25,10 @@ export function BookCard({ book }: { book: BookRow }) {
       className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden">
-        <BookImage
-          path={book.image_url}
-          alt={book.title}
+        <BookCover
+          title={book.title}
+          subject={book.course_subject}
+          imagePath={book.image_url}
           className="h-full w-full transition-transform duration-300 group-hover:scale-105"
         />
         {book.status === "Sold" && (
