@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { ArrowLeft, MessageCircle, Pencil } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { BookImage } from "@/components/BookImage";
+import { BookCover } from "@/components/BookCover";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -117,7 +117,12 @@ function BookDetailPage() {
       <div className="grid gap-8 md:grid-cols-2">
         <div className="overflow-hidden rounded-xl border border-border bg-card">
           <div className="aspect-[4/3] w-full">
-            <BookImage path={book.image_url} alt={book.title} className="h-full w-full" />
+            <BookCover
+              title={book.title}
+              subject={book.course_subject}
+              imagePath={book.image_url}
+              size="detail"
+            />
           </div>
         </div>
 
